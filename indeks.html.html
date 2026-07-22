@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif: Descriptive Text (Fase E)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    },
+                    aspectRatio: {
+                        '16/9': '16 / 9',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+        }
+
+        /* Responsive 16:9 aspect ratio frame wrapper */
+        .ratio-container {
+            width: 100%;
+            max-width: 1280px;
+            aspect-ratio: 16 / 9;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        @media (max-aspect-ratio: 16/9) {
+            .ratio-container {
+                height: auto;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #34d399;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(2, 6, 23, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s ease-in-out;
+        }
+        .glass-card:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .active-nav {
+            background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.35);
+        }
+
+        .highlight-id {
+            background-color: rgba(59, 130, 246, 0.25);
+            border-left: 3px solid #3b82f6;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        .highlight-desc {
+            background-color: rgba(16, 185, 129, 0.25);
+            border-left: 3px solid #10b981;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 bg-slate-950 overflow-x-hidden">
+
+    <!-- MAIN 16:9 MEDIA CONTAINER -->
+    <div class="ratio-container relative bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between select-none">
+        
+        <!-- HEADER / NAVIGATION BAR -->
+        <header class="glass-panel h-14 px-4 sm:px-6 flex items-center justify-between z-20 border-b border-slate-800">
+            <!-- Branding -->
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center font-bold text-white shadow-lg text-sm">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-xs sm:text-sm text-slate-100 leading-tight">DESCRIPTIVE TEXT <span class="text-emerald-400 font-normal">| SMA Fase E</span></h1>
+                    <p class="text-[10px] text-slate-400">Oleh: <span class="text-slate-300 font-medium">Nurhayati, S.Pd.</span></p>
+                </div>
+            </div>
+
+            <!-- Nav Links -->
+            <nav class="hidden md:flex items-center gap-1 bg-slate-950/60 p-1 rounded-xl border border-slate-800 text-xs">
+                <button onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 active-nav">
+                    <i class="fa-solid fa-house"></i> Beranda
+                </button>
+                <button onclick="switchTab('tujuan')" id="nav-tujuan" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-bullseye"></i> Tujuan
+                </button>
+                <button onclick="switchTab('materi')" id="nav-materi" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-book-open"></i> Uraian Materi
+                </button>
+                <button onclick="switchTab('latihan')" id="nav-latihan" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-pen-ruler"></i> Latihan
+                </button>
+                <button onclick="switchTab('evaluasi')" id="nav-evaluasi" class="nav-btn px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-square-check"></i> Evaluasi
+                </button>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleAudio()" id="btn-audio" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 text-xs transition" title="Efek Suara">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <button onclick="toggleFullscreen()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 text-xs transition" title="Layar Penuh">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- VIEWPORT CONTENT AREA -->
+        <main class="flex-1 relative overflow-hidden p-4 sm:p-6 bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950/20">
+
+            <!-- 1. BERANDA TAB -->
+            <section id="tab-beranda" class="tab-content h-full flex flex-col justify-between">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center h-full">
+                    <div class="md:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+                            <i class="fa-solid fa-language"></i> Media Pembelajaran Bahasa Inggris
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                            Descriptive Text <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
+                                Describing Tourism Spots & Famous Historical Buildings
+                            </span>
+                        </h1>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-xl">
+                            Selamat datang di media pembelajaran interaktif Bahasa Inggris Kurikulum Merdeka (Fase E). Pelajari konsep, fungsi sosial, struktur teks (*Identification & Description*), serta unsur kebahasaan teks deskriptif secara efektif dan menyenangkan.
+                        </p>
+                        
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button onclick="switchTab('materi')" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold rounded-xl text-xs sm:text-sm shadow-lg shadow-emerald-500/25 flex items-center gap-2 transition transform active:scale-95">
+                                Mulai Belajar <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="switchTab('tujuan')" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl text-xs sm:text-sm border border-slate-700 flex items-center gap-2 transition">
+                                <i class="fa-solid fa-bullseye text-emerald-400"></i> Lihat Tujuan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Card Graphics -->
+                    <div class="md:col-span-5 hidden md:flex flex-col gap-3 justify-center">
+                        <div class="glass-card p-4 rounded-2xl border border-emerald-500/20 relative overflow-hidden group">
+                            <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl group-hover:bg-emerald-500/20 transition"></div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold text-emerald-400">Contoh Objek Deskripsi</span>
+                                <i class="fa-solid fa-landmark text-amber-400 text-sm"></i>
+                            </div>
+                            <div class="bg-slate-950/60 p-3 rounded-xl my-1 border border-slate-800">
+                                <p class="text-xs font-bold text-slate-100">Taj Mahal & Borobudur Temple</p>
+                                <p class="text-[11px] text-slate-400 mt-1">"Borobudur is a 9th-century Mahayana Buddhist temple in Magelang Regency, Central Java, Indonesia..."</p>
+                            </div>
+                            <div class="flex items-center justify-between text-[10px] text-slate-400 mt-2">
+                                <span><i class="fa-solid fa-tag text-teal-400 mr-1"></i> Specific Participant</span>
+                                <span><i class="fa-solid fa-clock text-teal-400 mr-1"></i> Simple Present Tense</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-2xl border border-teal-500/20 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-400 text-xl font-bold">
+                                <i class="fa-solid fa-user-graduate"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-white">Penyusun</h4>
+                                <p class="text-xs text-emerald-300 font-semibold">Nurhayati, S.Pd.</p>
+                                <p class="text-[10px] text-slate-400">Guru Bahasa Inggris SMA Fase E</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. TUJUAN PEMBELAJARAN TAB -->
+            <section id="tab-tujuan" class="tab-content hidden h-full flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2 border-b border-slate-800 pb-3">
+                        <div class="p-2 bg-emerald-500/10 rounded-lg text-emerald-400"><i class="fa-solid fa-bullseye text-base"></i></div>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-white">Tujuan & Capaian Pembelajaran</h2>
+                            <p class="text-xs text-slate-400">Target kompetensi Bahasa Inggris yang akan dicapai oleh peserta didik pada Fase E</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Card Tujuan Utama -->
+                        <div class="glass-card p-4 rounded-xl border-l-4 border-l-emerald-500">
+                            <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-check-double"></i> Capaian Pembelajaran Utama
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed bg-slate-950/40 p-3 rounded-lg border border-slate-800">
+                                "Peserta didik dapat mengidentifikasi, menganalisis, dan menyusun Teks Deskriptif lisan dan tulis terkait tempat wisata dan bangunan bersejarah terkenal (*Tourism Spots and Famous Historical Buildings*) dengan memperhatikan fungsi sosial, struktur teks, dan unsur kebahasaan yang benar dan sesuai konteks."
+                            </p>
+                            <ul class="mt-3 space-y-1.5 text-xs text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 text-[10px]"></i>
+                                    <span>Memahami fungsi sosial teks deskriptif untuk membanggakan, mempromosikan, atau mengagumi suatu objek.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 text-[10px]"></i>
+                                    <span>Membedakan bagian *Identification* dan *Description* secara cermat.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 text-[10px]"></i>
+                                    <span>Menggunakan *Simple Present Tense*, *Adjectives*, dan *Noun Phrases* dalam mendeskripsikan objek.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Card Alur & Indikator -->
+                        <div class="space-y-3">
+                            <div class="glass-card p-3.5 rounded-xl">
+                                <h3 class="text-xs font-bold text-teal-400 uppercase tracking-wider mb-1 flex items-center gap-2">
+                                    <i class="fa-solid fa-layer-group"></i> Indikator Ketercapaian (IKTP)
+                                </h3>
+                                <ul class="text-xs text-slate-300 space-y-1">
+                                    <li class="flex items-center justify-between py-1 border-b border-slate-800/60">
+                                        <span>Mengidentifikasi konteks, gagasan utama & informasi rinci</span>
+                                        <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">Level 1</span>
+                                    </li>
+                                    <li class="flex items-center justify-between py-1 border-b border-slate-800/60">
+                                        <span>Menganalisis Generic Structure & Language Features</span>
+                                        <span class="text-[10px] bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded">Level 2</span>
+                                    </li>
+                                    <li class="flex items-center justify-between py-1">
+                                        <span>Menyusun & mengevaluasi teks deskriptif kontekstual</span>
+                                        <span class="text-[10px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded">Level 3</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="glass-card p-3 rounded-xl bg-gradient-to-r from-slate-900 to-emerald-950/40 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
+                                        <i class="fa-solid fa-clock-rotate-left"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-slate-200">Estimasi Alokasi Waktu</h4>
+                                        <p class="text-[11px] text-slate-400">2 x 45 Menit (1 Pertemuan Pembelajaran)</p>
+                                    </div>
+                                </div>
+                                <button onclick="switchTab('materi')" class="text-xs text-emerald-400 hover:text-emerald-300 font-medium underline flex items-center gap-1">
+                                    Lanjut Uraian Materi <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. URAIAN MATERI TAB -->
+            <section id="tab-materi" class="tab-content hidden h-full flex flex-col justify-between">
+                <div class="flex flex-col h-full">
+                    <!-- Sub-tabs Materi -->
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+                        <div class="flex gap-2">
+                            <button onclick="switchMateriSubTab('definition')" id="sub-definition" class="materi-sub-btn text-xs px-3 py-1.5 rounded-lg font-semibold bg-emerald-600 text-white">
+                                1. Definition & Social Function
+                            </button>
+                            <button onclick="switchMateriSubTab('structure')" id="sub-structure" class="materi-sub-btn text-xs px-3 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                                2. Generic Structure
+                            </button>
+                            <button onclick="switchMateriSubTab('language')" id="sub-language" class="materi-sub-btn text-xs px-3 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                                3. Language Features
+                            </button>
+                            <button onclick="switchMateriSubTab('interactive')" id="sub-interactive" class="materi-sub-btn text-xs px-3 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                                <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Interactive Text Analyzer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sub Content 1: Definition & Social Function -->
+                    <div id="materi-content-definition" class="materi-sub-content space-y-3 flex-1 overflow-y-auto pr-1">
+                        <div class="glass-card p-3.5 rounded-xl border border-emerald-500/20">
+                            <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-wide mb-1">What is Descriptive Text?</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                <strong>Descriptive Text</strong> is a text which says what a person, a place, or a thing is like. Its purpose is to describe and reveal a particular person, place, or thing in detail so that readers can picture it vividly.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 space-y-2">
+                                <div class="text-emerald-400 font-bold flex items-center gap-2">
+                                    <i class="fa-solid fa-bullseye"></i> Social Function / Purpose:
+                                </div>
+                                <ul class="list-disc list-inside text-slate-300 space-y-1 text-[11px]">
+                                    <li>To describe a specific tourist attraction or historical site.</li>
+                                    <li>To promote and showcase the beauty of a place to visitors.</li>
+                                    <li>To give detailed information about an object's appearance, atmosphere, and location.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 space-y-2">
+                                <div class="text-teal-400 font-bold flex items-center gap-2">
+                                    <i class="fa-solid fa-mountain-sun"></i> Common Topics in Phase E:
+                                </div>
+                                <ul class="list-disc list-inside text-slate-300 space-y-1 text-[11px]">
+                                    <li>Famous Landmarks (e.g., <em>Borobudur, Taj Mahal, Eiffel Tower</em>).</li>
+                                    <li>Natural Tourism Spots (e.g., <em>Raja Ampat, Mount Bromo, Komodo Island</em>).</li>
+                                    <li>Historical Museums & Monuments (e.g., <em>Monas, Prambanan Temple</em>).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub Content 2: Generic Structure -->
+                    <div id="materi-content-structure" class="materi-sub-content hidden space-y-3 flex-1 overflow-y-auto pr-1">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <!-- Identification Card -->
+                            <div class="glass-card p-3.5 rounded-xl border-t-4 border-t-blue-500">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-bold text-blue-400 text-sm">1. Identification</span>
+                                    <span class="text-[10px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">Opening / Paragraph 1</span>
+                                </div>
+                                <p class="text-slate-300 text-xs leading-relaxed mb-2">
+                                    Identifies the phenomenon, topic, or object (person, place, building) to be described.
+                                </p>
+                                <div class="p-2 bg-slate-950 rounded-lg text-[11px] text-slate-400 italic border border-slate-800">
+                                    <strong class="text-blue-300">Example:</strong> "Taj Mahal is an iconic white marble mausoleum located on the south bank of the Yamuna River in Agra, India."
+                                </div>
+                            </div>
+
+                            <!-- Description Card -->
+                            <div class="glass-card p-3.5 rounded-xl border-t-4 border-t-emerald-500">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-bold text-emerald-400 text-sm">2. Description</span>
+                                    <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">Body Paragraphs</span>
+                                </div>
+                                <p class="text-slate-300 text-xs leading-relaxed mb-2">
+                                    Describes the qualities, features, characteristics, parts, architecture, and special characteristics of the object.
+                                </p>
+                                <div class="p-2 bg-slate-950 rounded-lg text-[11px] text-slate-400 italic border border-slate-800">
+                                    <strong class="text-emerald-300">Example:</strong> "The mausoleum is surrounded by lush four-part gardens. Its central dome rises majestically above four minarets..."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub Content 3: Language Features -->
+                    <div id="materi-content-language" class="materi-sub-content hidden space-y-3 flex-1 overflow-y-auto pr-1">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                            <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800">
+                                <div class="font-bold text-emerald-400 mb-1">1. Specific Participant</div>
+                                <p class="text-[11px] text-slate-300">Memiliki objek spesifik, bukan umum.</p>
+                                <div class="mt-2 text-[10px] text-emerald-300 bg-slate-900 p-1.5 rounded">e.g., <em>Borobudur Temple, Raja Ampat, My House</em></div>
+                            </div>
+
+                            <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800">
+                                <div class="font-bold text-teal-400 mb-1">2. Simple Present Tense</div>
+                                <p class="text-[11px] text-slate-300">Menggunakan kata kerja fakta / keadaan saat ini.</p>
+                                <div class="mt-2 text-[10px] text-teal-300 bg-slate-900 p-1.5 rounded">e.g., <em>attracts, stands, has, is located</em></div>
+                            </div>
+
+                            <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800">
+                                <div class="font-bold text-cyan-400 mb-1">3. Adjectives & Nouns</div>
+                                <p class="text-[11px] text-slate-300">Kata sifat untuk memberi gambaran jelas pada kata benda.</p>
+                                <div class="mt-2 text-[10px] text-cyan-300 bg-slate-900 p-1.5 rounded">e.g., <em>magnificent dome, crystal-clear water</em></div>
+                            </div>
+
+                            <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800">
+                                <div class="font-bold text-amber-400 mb-1">4. Action Verbs</div>
+                                <p class="text-[11px] text-slate-300">Kata kerja aksi yang menunjukkan aktivitas objek/pengunjung.</p>
+                                <div class="mt-2 text-[10px] text-amber-300 bg-slate-900 p-1.5 rounded">e.g., <em>visit, enjoy, hike, explore, shoot photos</em></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub Content 4: Interactive Text Analyzer -->
+                    <div id="materi-content-interactive" class="materi-sub-content hidden h-full flex flex-col justify-center">
+                        <div class="glass-card p-4 rounded-xl border border-amber-500/30 max-w-2xl mx-auto w-full space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wide flex items-center gap-2">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Interactive Text Analyzer: "Borobudur Temple"
+                                </h3>
+                                <span class="text-[10px] text-slate-400">Klik tombol filter untuk menyorot struktur teks</span>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <button onclick="highlightTextStructure('all')" id="btn-hl-all" class="px-3 py-1 bg-slate-800 text-white rounded text-xs font-semibold">Tampilkan Semua</button>
+                                <button onclick="highlightTextStructure('id')" id="btn-hl-id" class="px-3 py-1 bg-blue-600/40 border border-blue-500 text-blue-300 rounded text-xs font-semibold">Sorot Identification</button>
+                                <button onclick="highlightTextStructure('desc')" id="btn-hl-desc" class="px-3 py-1 bg-emerald-600/40 border border-emerald-500 text-emerald-300 rounded text-xs font-semibold">Sorot Description</button>
+                            </div>
+
+                            <div id="sample-text-box" class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs leading-relaxed space-y-2 max-h-48 overflow-y-auto">
+                                <p id="para-id" class="transition-all p-1.5 rounded">
+                                    <strong class="text-blue-400">[Identification]</strong> Borobudur Temple is one of the most famous Mahayana Buddhist temples in the world, located in Magelang, Central Java, Indonesia.
+                                </p>
+                                <p id="para-desc" class="transition-all p-1.5 rounded">
+                                    <strong class="text-emerald-400">[Description]</strong> Built in the 9th century during the reign of the Sailendra Dynasty, this magnificent monument consists of nine stacked platforms, six square and three circular, topped by a central dome. It is decorated with 2,672 relief panels and 504 Buddha statues. Millions of tourists visit this breathtaking historical site every year to witness its stunning sunrise views.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 4. LATIHAN SOAL TAB (5 DIVERSE TYPES) -->
+            <section id="tab-latihan" class="tab-content hidden h-full flex flex-col justify-between">
+                <div class="flex flex-col h-full">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Latihan Interaktif (5 Tipe Soal Beragam)</span>
+                        </div>
+                        <!-- Question Pagination -->
+                        <div class="flex items-center gap-1" id="latihan-pager">
+                            <button onclick="loadLatihan(1)" class="lat-page-btn w-6 h-6 rounded text-xs font-bold bg-emerald-600 text-white">1</button>
+                            <button onclick="loadLatihan(2)" class="lat-page-btn w-6 h-6 rounded text-xs font-bold bg-slate-800 text-slate-400">2</button>
+                            <button onclick="loadLatihan(3)" class="lat-page-btn w-6 h-6 rounded text-xs font-bold bg-slate-800 text-slate-400">3</button>
+                            <button onclick="loadLatihan(4)" class="lat-page-btn w-6 h-6 rounded text-xs font-bold bg-slate-800 text-slate-400">4</button>
+                            <button onclick="loadLatihan(5)" class="lat-page-btn w-6 h-6 rounded text-xs font-bold bg-slate-800 text-slate-400">5</button>
+                        </div>
+                    </div>
+
+                    <!-- Latihan Content Container -->
+                    <div id="latihan-container" class="flex-1 glass-card p-4 rounded-xl relative flex flex-col justify-between">
+                        <!-- Dynamic Question Loaded Here via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. EVALUASI QUIZ TAB (5 MCQ Questions with 5 Options) -->
+            <section id="tab-evaluasi" class="tab-content hidden h-full flex flex-col justify-between">
+                <!-- Start Quiz Overlay Screen -->
+                <div id="eval-start-screen" class="h-full flex flex-col items-center justify-center text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Evaluasi Pembelajaran Descriptive Text</h2>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">
+                            Evaluasi terdiri dari <strong>5 Soal Pilihan Ganda</strong> dengan <strong>5 Opsi Jawaban (A, B, C, D, E)</strong> dan 1 Jawaban Benar. Selesaikan untuk mengukur pemahaman Anda.
+                        </p>
+                    </div>
+                    <button onclick="startEvaluasi()" class="px-6 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold rounded-xl text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition transform active:scale-95">
+                        <i class="fa-solid fa-play"></i> Mulai Evaluasi Sekarang
+                    </button>
+                </div>
+
+                <!-- Quiz Interface (Hidden initially) -->
+                <div id="eval-quiz-screen" class="hidden h-full flex flex-col justify-between">
+                    <!-- Header status -->
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-emerald-400" id="eval-question-number">Soal 1 dari 5</span>
+                        </div>
+                        <div class="w-36 bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div id="eval-progress-bar" class="bg-emerald-500 h-full w-1/5 transition-all duration-300"></div>
+                        </div>
+                    </div>
+
+                    <!-- Passage & Question & Options -->
+                    <div class="my-auto space-y-3">
+                        <div id="eval-passage-box" class="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 text-[11px] text-slate-300 italic max-h-24 overflow-y-auto">
+                            <!-- Injected by JS -->
+                        </div>
+
+                        <div class="p-3 bg-slate-950/70 rounded-xl border border-slate-800">
+                            <div id="eval-question-text" class="text-xs sm:text-sm text-slate-100 font-medium"></div>
+                        </div>
+
+                        <!-- 5 Options Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="eval-options-container">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Footer Controls -->
+                    <div class="flex items-center justify-between border-t border-slate-800 pt-2">
+                        <button id="btn-eval-prev" onclick="prevEvalQuestion()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold disabled:opacity-50">
+                            <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                        </button>
+                        <button id="btn-eval-next" onclick="nextEvalQuestion()" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold">
+                            Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result Screen -->
+                <div id="eval-result-screen" class="hidden h-full flex flex-col items-center justify-center text-center space-y-4">
+                    <div id="eval-badge-icon" class="w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 text-3xl">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Hasil Evaluasi Anda</h3>
+                        <div class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300 my-2" id="eval-final-score">
+                            100 / 100
+                        </div>
+                        <p id="eval-feedback-text" class="text-xs text-slate-300">Excellent! Anda telah menguasai materi Descriptive Text.</p>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="startEvaluasi()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-lg text-xs transition">
+                            <i class="fa-solid fa-rotate-right"></i> Coba Lagi
+                        </button>
+                        <button onclick="switchTab('beranda')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-lg text-xs transition">
+                            Kembali ke Beranda
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER INFO BAR -->
+        <footer class="glass-panel h-8 px-4 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-800">
+            <div>
+                <span class="text-emerald-400 font-medium">SMA Fase E</span> &bull; Bahasa Inggris - Descriptive Text
+            </div>
+            <div class="flex items-center gap-2">
+                <span>Penyusun: <strong class="text-slate-300">Nurhayati, S.Pd.</strong></span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        /* SOUND FX SYNTHESIZER (Web Audio API) */
+        let audioEnabled = true;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (!audioEnabled) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.frequency.setValueAtTime(450, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.05);
+                } else if (type === 'correct') {
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'wrong') {
+                    osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(180, audioCtx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                }
+            } catch(e) {}
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const btn = document.getElementById('btn-audio');
+            btn.innerHTML = audioEnabled ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-xmark text-slate-500"></i>';
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(()=>{});
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+            }
+        }
+
+        /* TAB NAVIGATION SYSTEM */
+        function switchTab(tabId) {
+            playSound('click');
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('active-nav');
+                el.classList.add('text-slate-400');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active-nav');
+                activeBtn.classList.remove('text-slate-400');
+            }
+        }
+
+        function switchMateriSubTab(subId) {
+            playSound('click');
+            document.querySelectorAll('.materi-sub-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.materi-sub-btn').forEach(el => {
+                el.classList.remove('bg-emerald-600', 'text-white');
+                el.classList.add('bg-slate-800', 'text-slate-300');
+            });
+
+            document.getElementById(`materi-content-${subId}`).classList.remove('hidden');
+            const activeSubBtn = document.getElementById(`sub-${subId}`);
+            activeSubBtn.classList.remove('bg-slate-800', 'text-slate-300');
+            activeSubBtn.classList.add('bg-emerald-600', 'text-white');
+        }
+
+        /* HIGHLIGHT TEXT STRUCTURE LOGIC */
+        function highlightTextStructure(type) {
+            playSound('click');
+            const pId = document.getElementById('para-id');
+            const pDesc = document.getElementById('para-desc');
+
+            pId.className = "transition-all p-1.5 rounded";
+            pDesc.className = "transition-all p-1.5 rounded";
+
+            if (type === 'id') {
+                pId.classList.add('highlight-id');
+            } else if (type === 'desc') {
+                pDesc.classList.add('highlight-desc');
+            } else {
+                pId.classList.add('highlight-id');
+                pDesc.classList.add('highlight-desc');
+            }
+        }
+
+        /* LATIHAN SOAL DATA & LOGIC (5 DISTINCT TYPES) */
+        let currentLatihanIndex = 1;
+        const latihanData = [
+            {
+                type: 'fill_in',
+                title: 'Tipe 1: Simple Present Tense Verb',
+                question: 'Complete the sentence with the correct simple present form of the verb in brackets: <br><em class="text-emerald-300">"Borobudur Temple _______ (attract) thousands of international tourists every month."</em>',
+                correctAnswer: 'attracts',
+                hint: 'Karena subjek "Borobudur Temple" adalah singular (it), tambahkan suffix -s pada verb "attract".',
+                explanation: 'Subjek tunggal (Borobudur Temple) memerlukan kata kerja bertambah -s/-es pada Simple Present Tense: "attracts".'
+            },
+            {
+                type: 'true_false',
+                title: 'Tipe 2: Structure Identification (True / False)',
+                question: 'Pernyataan: "Bagian pertama dari Descriptive Text yang memperkenalkan nama tempat dan lokasinya disebut <strong>Description</strong>."',
+                correctAnswer: 'Salah',
+                hint: 'Ingat kembali dua bagian Generic Structure: Identification & Description.',
+                explanation: 'Pernyataan SALAH. Bagian paragraf pembuka yang memperkenalkan nama dan lokasi objek disebut <strong>Identification</strong>, sedangkan gambaran rinci fitur-fiturnya disebut Description.'
+            },
+            {
+                type: 'matching',
+                title: 'Tipe 3: Adjective Vocabulary Matching',
+                question: 'Pilih Adjective (kata sifat) yang tepat untuk melengkapi frasa: <br><em class="text-emerald-300">"Raja Ampat is famous for its _______ underwater life and coral reefs."</em>',
+                options: ['magnificent', 'magnify', 'magnificently', 'magnitude'],
+                correctAnswer: 'magnificent',
+                hint: 'Diperlukan kata sifat (adjective) sebelum noun "underwater life".',
+                explanation: '"Magnificent" adalah kata sifat yang berarti indah/menakjubkan, sangat tepat untuk mendeskripsikan keindahan bawah laut Raja Ampat.'
+            },
+            {
+                type: 'text_selection',
+                title: 'Tipe 4: Social Function Analysis',
+                question: 'Manakah dari opsi berikut yang merupakan <strong>Social Function (Tujuan Utama)</strong> dari teks deskriptif tentang Taj Mahal?',
+                options: [
+                    'To tell a story about the king who built Taj Mahal',
+                    'To describe the architecture and beauty of Taj Mahal in detail',
+                    'To explain the chemical process of marble weathering',
+                    'To persuade readers to build a mausoleum'
+                ],
+                correctAnswer: 'To describe the architecture and beauty of Taj Mahal in detail',
+                hint: 'Fungsi utama Descriptive Text adalah mendeskripsikan ciri-ciri khusus suatu objek spesifik.',
+                explanation: 'Fungsi sosial utama dari teks deskriptif Taj Mahal adalah mendeskripsikan arsitektur dan keindahannya secara rinci kepada pembaca.'
+            },
+            {
+                type: 'fill_in',
+                title: 'Tipe 5: Noun Phrase Completion',
+                question: 'Isikan kata benda yang tepat: Dalam kalimat <em>"Mount Bromo offers a breathtaking _______ (pemandangan) at sunrise."</em> Kata Bahasa Inggris untuk pemandangan adalah...',
+                correctAnswer: 'view',
+                hint: 'Kata 4 huruf bermakna pemandangan/pemandangan alam (dimulai huruf v). Opsi lain: scenery / landscape.',
+                explanation: 'Kata "view" (atau "scenery") melengkapi Noun Phrase "breathtaking view" (pemandangan yang mempesona).'
+            }
+        ];
+
+        function loadLatihan(index) {
+            playSound('click');
+            currentLatihanIndex = index;
+
+            // Update Pager Buttons
+            document.querySelectorAll('.lat-page-btn').forEach((btn, i) => {
+                if (i + 1 === index) {
+                    btn.className = "lat-page-btn w-6 h-6 rounded text-xs font-bold bg-emerald-600 text-white";
+                } else {
+                    btn.className = "lat-page-btn w-6 h-6 rounded text-xs font-bold bg-slate-800 text-slate-400";
+                }
+            });
+
+            const data = latihanData[index - 1];
+            const container = document.getElementById('latihan-container');
+
+            let inputHTML = '';
+            if (data.type === 'fill_in') {
+                inputHTML = `
+                    <div class="flex items-center gap-2 max-w-xs my-3">
+                        <input type="text" id="lat-input" placeholder="Ketik jawaban dalam Bahasa Inggris..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                        <button onclick="checkLatihanAnswer()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-xs transition">Cek</button>
+                    </div>
+                `;
+            } else if (data.type === 'true_false') {
+                inputHTML = `
+                    <div class="flex gap-3 my-3">
+                        <button onclick="checkTF('Benar')" class="px-5 py-2 bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/50 text-emerald-300 font-bold rounded-lg text-xs">Benar</button>
+                        <button onclick="checkTF('Salah')" class="px-5 py-2 bg-rose-600/30 hover:bg-rose-600/50 border border-rose-500/50 text-rose-300 font-bold rounded-lg text-xs">Salah</button>
+                    </div>
+                `;
+            } else if (data.type === 'matching' || data.type === 'text_selection') {
+                inputHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 my-3 max-w-xl">
+                        ${data.options.map(opt => `
+                            <button onclick="checkOption('${opt}')" class="p-2.5 bg-slate-950 border border-slate-800 hover:border-emerald-500 rounded-lg text-xs text-slate-200 font-medium text-left">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div>
+                    <div class="text-[11px] font-bold text-amber-400 uppercase mb-1">${data.title}</div>
+                    <div class="text-xs sm:text-sm text-slate-100 font-medium mb-2">${data.question}</div>
+                    <div class="text-[11px] text-slate-400 italic bg-slate-950/40 p-2 rounded border border-slate-800/80 mb-2">
+                        <i class="fa-solid fa-circle-info text-emerald-400"></i> Petunjuk: ${data.hint}
+                    </div>
+                    ${inputHTML}
+                </div>
+
+                <div id="lat-feedback" class="hidden p-3 rounded-lg text-xs mt-2"></div>
+            `;
+        }
+
+        function checkLatihanAnswer() {
+            const userAns = document.getElementById('lat-input').value.trim().toLowerCase();
+            const data = latihanData[currentLatihanIndex - 1];
+            showLatihanFeedback(userAns === data.correctAnswer.toLowerCase(), data.explanation);
+        }
+
+        function checkTF(val) {
+            const data = latihanData[currentLatihanIndex - 1];
+            showLatihanFeedback(val === data.correctAnswer, data.explanation);
+        }
+
+        function checkOption(val) {
+            const data = latihanData[currentLatihanIndex - 1];
+            showLatihanFeedback(val === data.correctAnswer, data.explanation);
+        }
+
+        function showLatihanFeedback(isCorrect, explanation) {
+            const fb = document.getElementById('lat-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-500/20', 'border-emerald-500/40', 'text-emerald-300', 'bg-rose-500/20', 'border-rose-500/40', 'text-rose-300');
+
+            if (isCorrect) {
+                playSound('correct');
+                fb.classList.add('bg-emerald-500/20', 'border', 'border-emerald-500/40', 'text-emerald-300');
+                fb.innerHTML = `<div class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> Jawaban Tepat!</div><p class="mt-1">${explanation}</p>`;
+            } else {
+                playSound('wrong');
+                fb.classList.add('bg-rose-500/20', 'border', 'border-rose-500/40', 'text-rose-300');
+                fb.innerHTML = `<div class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark"></i> Jawaban Belum Tepat</div><p class="mt-1">${explanation}</p>`;
+            }
+        }
+
+        /* EVALUASI QUIZ DATA (5 QUESTIONS, 5 OPTIONS A-E EACH) */
+        const evalQuestions = [
+            {
+                passage: "National Monument (Monas) is a 132-meter tower in the center of Merdeka Square, Central Jakarta. It symbolizes the struggle for Indonesia's independence. Construction began in 1961 under President Sukarno and was opened to the public in 1975. The monument is topped by a flame covered with gold foil.",
+                q: "What is the primary purpose of the text above?",
+                options: [
+                    "To explain how to construct a high tower monument in Jakarta.",
+                    "To describe the National Monument (Monas) in detail.",
+                    "To criticize the cost of covering the flame with gold foil.",
+                    "To persuade readers to move to Central Jakarta.",
+                    "To tell a fictional story about President Sukarno."
+                ],
+                answerIndex: 1, // B
+                explanation: "Teks memberikan informasi rinci tentang letak, tinggi, sejarah, dan ciri khas Monas, sehingga tujuannya adalah mendeskripsikan Monas (Option B)."
+            },
+            {
+                passage: "Tanjung Puting National Park is an extraordinary natural destination located in Central Kalimantan. The park is famous for its orangutan conservation. Visitors navigate through the Sekonyer River on traditional wooden boats called 'klotok' to observe wildlife in their natural habitat.",
+                q: "Which sentence functions as the 'Identification' of the text?",
+                options: [
+                    "Visitors navigate through the Sekonyer River on wooden boats.",
+                    "The park is famous for its orangutan conservation.",
+                    "Tanjung Puting National Park is an extraordinary natural destination located in Central Kalimantan.",
+                    "They observe wildlife in their natural habitat.",
+                    "Traditional wooden boats are called klotok."
+                ],
+                answerIndex: 2, // C
+                explanation: "Kalimat pertama memperkenalkan nama tempat dan lokasinya (Identification), yaitu Tanjung Puting National Park in Central Kalimantan (Option C)."
+            },
+            {
+                passage: "Prambanan is the largest Hindu temple site in Indonesia and one of the biggest in Southeast Asia. It _______ (consist) of tall and pointed central structures typical of Hindu architecture.",
+                q: "Choose the correct simple present verb to fill in the blank above:",
+                options: [
+                    "consisting",
+                    "consisted",
+                    "consists",
+                    "is consist",
+                    "were consist"
+                ],
+                answerIndex: 2, // C
+                explanation: "Subjek 'It' (Prambanan) memerlukan Simple Present Verb bertambah -s yaitu 'consists' (Option C)."
+            },
+            {
+                passage: "The crystal-clear water of Lake Toba allows tourists to see aquatic plants beneath the surface. Surrounded by majestic mountains, the calm atmosphere makes it a perfect place for relaxation.",
+                q: "The underlined words 'crystal-clear water' and 'majestic mountains' are examples of...",
+                options: [
+                    "Noun Phrases containing Adjectives",
+                    "Passive Voice constructions",
+                    "Past Tense Action Verbs",
+                    "Conjunctions of time",
+                    "Prepositions of place"
+                ],
+                answerIndex: 0, // A
+                explanation: "'crystal-clear' dan 'majestic' adalah Adjectives yang mendeskripsikan kata benda 'water' dan 'mountains', membentuk Noun Phrases (Option A)."
+            },
+            {
+                passage: "Raja Ampat Archipelago in Southwest Papua comprises over 1,500 small islands. It is home to more than 75% of the world's known coral species, making it a paradise for scuba divers.",
+                q: "What makes Raja Ampat referred to as 'a paradise for scuba divers'?",
+                options: [
+                    "It has the tallest mountain in Papua.",
+                    "It is inhabited by over 1,500 local divers.",
+                    "It houses more than 75% of the world's known coral species in clear waters.",
+                    "It is located right in the center of Jakarta.",
+                    "It only consists of dry sand dunes."
+                ],
+                answerIndex: 2, // C
+                explanation: "Berdasarkan teks, Raja Ampat menjadi surga penyelam karena memiliki lebih dari 75% spesies terumbu karang dunia (Option C)."
+            }
+        ];
+
+        let currentEvalIndex = 0;
+        let evalUserAnswers = [-1, -1, -1, -1, -1];
+
+        function startEvaluasi() {
+            playSound('click');
+            currentEvalIndex = 0;
+            evalUserAnswers = [-1, -1, -1, -1, -1];
+
+            document.getElementById('eval-start-screen').classList.add('hidden');
+            document.getElementById('eval-result-screen').classList.add('hidden');
+            document.getElementById('eval-quiz-screen').classList.remove('hidden');
+
+            renderEvalQuestion();
+        }
+
+        function renderEvalQuestion() {
+            const data = evalQuestions[currentEvalIndex];
+            
+            document.getElementById('eval-question-number').innerText = `Soal ${currentEvalIndex + 1} dari ${evalQuestions.length}`;
+            document.getElementById('eval-progress-bar').style.width = `${((currentEvalIndex + 1) / evalQuestions.length) * 100}%`;
+
+            document.getElementById('eval-passage-box').innerHTML = `<strong>Reading Passage:</strong><br>"${data.passage}"`;
+            document.getElementById('eval-question-text').innerText = data.q;
+
+            const optionsContainer = document.getElementById('eval-options-container');
+            const optionPrefixes = ['A', 'B', 'C', 'D', 'E'];
+
+            optionsContainer.innerHTML = data.options.map((opt, idx) => {
+                const isSelected = evalUserAnswers[currentEvalIndex] === idx;
+                return `
+                    <button onclick="selectEvalOption(${idx})" class="p-2.5 rounded-xl border text-left text-xs font-medium transition flex items-center gap-3 ${
+                        isSelected 
+                        ? 'bg-emerald-600/30 border-emerald-500 text-white ring-2 ring-emerald-500/50' 
+                        : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                    }">
+                        <span class="w-6 h-6 rounded-lg ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-400'} text-[11px] font-bold flex items-center justify-center shrink-0">
+                            ${optionPrefixes[idx]}
+                        </span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('btn-eval-prev').disabled = currentEvalIndex === 0;
+            const nextBtn = document.getElementById('btn-eval-next');
+            if (currentEvalIndex === evalQuestions.length - 1) {
+                nextBtn.innerHTML = 'Selesai & Lihat Hasil <i class="fa-solid fa-check-double"></i>';
+                nextBtn.className = 'px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold';
+            } else {
+                nextBtn.innerHTML = 'Selanjutnya <i class="fa-solid fa-arrow-right"></i>';
+                nextBtn.className = 'px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold';
+            }
+        }
+
+        function selectEvalOption(optIdx) {
+            playSound('click');
+            evalUserAnswers[currentEvalIndex] = optIdx;
+            renderEvalQuestion();
+        }
+
+        function prevEvalQuestion() {
+            if (currentEvalIndex > 0) {
+                playSound('click');
+                currentEvalIndex--;
+                renderEvalQuestion();
+            }
+        }
+
+        function nextEvalQuestion() {
+            if (currentEvalIndex < evalQuestions.length - 1) {
+                playSound('click');
+                currentEvalIndex++;
+                renderEvalQuestion();
+            } else {
+                finishEvaluasi();
+            }
+        }
+
+        function finishEvaluasi() {
+            playSound('click');
+            let correctCount = 0;
+            evalQuestions.forEach((q, idx) => {
+                if (evalUserAnswers[idx] === q.answerIndex) {
+                    correctCount++;
+                }
+            });
+
+            const score = (correctCount / evalQuestions.length) * 100;
+
+            document.getElementById('eval-quiz-screen').classList.add('hidden');
+            document.getElementById('eval-result-screen').classList.remove('hidden');
+
+            document.getElementById('eval-final-score').innerText = `${score} / 100`;
+
+            const badgeIcon = document.getElementById('eval-badge-icon');
+            const feedbackText = document.getElementById('eval-feedback-text');
+
+            if (score >= 80) {
+                playSound('correct');
+                badgeIcon.className = "w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 text-3xl";
+                badgeIcon.innerHTML = '<i class="fa-solid fa-trophy"></i>';
+                feedbackText.innerText = `Luar Biasa! Anda menjawab ${correctCount} dari ${evalQuestions.length} soal dengan benar. Pemahaman Descriptive Text Anda sangat baik!`;
+            } else if (score >= 60) {
+                playSound('correct');
+                badgeIcon.className = "w-20 h-20 rounded-full bg-amber-500/20 border-2 border-amber-500 flex items-center justify-center text-amber-400 text-3xl";
+                badgeIcon.innerHTML = '<i class="fa-solid fa-star"></i>';
+                feedbackText.innerText = `Bagus! Anda menjawab ${correctCount} dari ${evalQuestions.length} soal dengan benar. Tinjau kembali Uraian Materi untuk hasil maksimal.`;
+            } else {
+                playSound('wrong');
+                badgeIcon.className = "w-20 h-20 rounded-full bg-rose-500/20 border-2 border-rose-500 flex items-center justify-center text-rose-400 text-3xl";
+                badgeIcon.innerHTML = '<i class="fa-solid fa-book-open-reader"></i>';
+                feedbackText.innerText = `Anda menjawab ${correctCount} dari ${evalQuestions.length} soal. Pelajari kembali Uraian Materi dan Latihan Soal untuk mengasah pemahaman Anda.`;
+            }
+        }
+
+        /* INITIALIZATION ON LOAD */
+        window.onload = function() {
+            loadLatihan(1);
+            highlightTextStructure('all');
+        };
+    </script>
+</body>
+</html>
